@@ -193,16 +193,19 @@ class MultimodalRAGGenerator:
         str,
         list[dict[str, Any]],
         list[dict[str, Any]],
+        list[str],
     ]:
         """
         Convert scored retrieval results into:
         1. Textual prompt context
         2. JSON-friendly source metadata
         3. Retrieved image descriptors
+        4. Ranked text excerpts included in the prompt
         """
         context_sections: list[str] = []
         sources: list[dict[str, Any]] = []
         image_candidates: list[dict[str, Any]] = []
+        retrieved_contexts: list[str] = []
 
         used_chars = 0
         seen_images: set[str] = set()
@@ -270,6 +273,7 @@ class MultimodalRAGGenerator:
             )
 
             context_sections.append(section)
+            retrieved_contexts.append(content)
             used_chars += len(section)
 
             source_record = {
@@ -335,7 +339,7 @@ class MultimodalRAGGenerator:
             context_sections
         )
 
-        return context, sources, image_candidates
+        return context, sources, image_candidates, retrieved_contexts
 
     # -----------------------------------------------------------------
     # Prompt / messages
@@ -493,11 +497,13 @@ class MultimodalRAGGenerator:
         page_number: int | None = None,
         page_from: int | None = None,
         page_to: int | None = None,
+        include_retrieved_contexts: bool = False,
     ) -> dict[str, Any]:
         """
         Retrieve evidence and generate a grounded multimodal answer.
 
         Returns a JSON-friendly dictionary suitable for Streamlit/FastAPI.
+        Set include_retrieved_contexts to return the prompt's ranked text excerpts.
         """
         try:
             query = query.strip()
@@ -553,12 +559,14 @@ class MultimodalRAGGenerator:
                         self.retriever.collection_name
                     ),
                     "usage": None,
+                    **({"retrieved_contexts": []} if include_retrieved_contexts else {}),
                 }
 
             (
                 context,
                 sources,
                 image_candidates,
+                retrieved_contexts,
             ) = self._prepare_context(results)
 
             messages, used_images = (
@@ -601,6 +609,9 @@ class MultimodalRAGGenerator:
                     response
                 ),
             }
+
+            if include_retrieved_contexts:
+                result["retrieved_contexts"] = retrieved_contexts
 
             logger.info(
                 "generation_completed",

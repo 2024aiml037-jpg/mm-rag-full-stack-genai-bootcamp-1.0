@@ -25,6 +25,9 @@ qdrant-client
 python-dotenv
 streamlit
 
+# RAG and agent evaluation
+ragas==0.4.4
+
 # Notebook conversion utility
 nbformat
 nbconvert
