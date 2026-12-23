@@ -1,0 +1,65 @@
+[
+  {
+    "id": "card-freeze",
+    "question": "What should a customer do first if they misplace their debit card?",
+    "reference": "They should freeze the card in the mobile app under Cards. If they believe it was stolen, they should report it via the bank's official support channel.",
+    "reference_contexts": [
+      "Fictional card policy: For a misplaced debit card, open the mobile app, select Cards, and freeze the card. If the card is believed stolen, report it through the bank's official support channel."
+    ],
+    "answer": "Freeze the card under Cards in the mobile app. If you think it was stolen, report it through the bank's official support channel.",
+    "retrieved_contexts": [
+      "Fictional card policy: For a misplaced debit card, open the mobile app, select Cards, and freeze the card. If the card is believed stolen, report it through the bank's official support channel.",
+      "Fictional app guide: To change notification preferences, use Settings > Notifications."
+    ]
+  },
+  {
+    "id": "statement-history",
+    "question": "How many months of checking statements can customers download from online banking?",
+    "reference": "The latest 24 months of monthly checking statements are available to download.",
+    "reference_contexts": [
+      "Fictional statement guide: Online banking provides PDF downloads for the latest 24 months of monthly checking statements."
+    ],
+    "answer": "Customers can download the latest 24 months of monthly checking statements.",
+    "retrieved_contexts": [
+      "Fictional statement guide: Online banking provides PDF downloads for the latest 24 months of monthly checking statements."
+    ]
+  },
+  {
+    "id": "transfer-cutoff",
+    "question": "When is the cutoff for a same-day domestic wire, and what happens after the cutoff?",
+    "reference": "The cutoff is 2 p.m. Eastern Time on bank business days. Requests after the cutoff are queued for the next bank business day.",
+    "reference_contexts": [
+      "Fictional wire policy: Domestic wires requested by 2 p.m. Eastern Time on a bank business day are processed that day. Later requests are queued for the next bank business day."
+    ],
+    "answer": "The cutoff is 2 p.m. Eastern Time on a bank business day. Later requests are queued for the next bank business day.",
+    "retrieved_contexts": [
+      "Fictional wire policy: Domestic wires requested by 2 p.m. Eastern Time on a bank business day are processed that day. Later requests are queued for the next bank business day."
+    ]
+  },
+  {
+    "id": "account-alerts",
+    "question": "Where can customers enable low-balance alerts for their savings account?",
+    "reference": "In online banking, open Alerts, select the savings account, and enable the low-balance alert.",
+    "reference_contexts": [
+      "Fictional alerts guide: In online banking, open Alerts and choose an account. Enable Low Balance for the selected account to receive an alert below the configured threshold."
+    ],
+    "answer": "Open Alerts in online banking, choose your savings account, and enable Low Balance.",
+    "retrieved_contexts": [
+      "Fictional alerts guide: In online banking, open Alerts and choose an account. Enable Low Balance for the selected account to receive an alert below the configured threshold."
+    ]
+  },
+  {
+    "id": "contact-update",
+    "question": "Can a customer update both their mailing address and legal name in online banking?",
+    "reference": "They can update their mailing address under Profile, but a legal name change requires contacting support for verification.",
+    "reference_contexts": [
+      "Fictional profile policy: Update a mailing address under Profile in online banking.",
+      "Fictional identity policy: A legal name change cannot be completed online. Contact support for verification."
+    ],
+    "answer": "No. A mailing address can be updated under Profile, but a legal name change requires contacting support for verification.",
+    "retrieved_contexts": [
+      "Fictional profile policy: Update a mailing address under Profile in online banking.",
+      "Fictional identity policy: A legal name change cannot be completed online. Contact support for verification."
+    ]
+  }
+]
